@@ -1,0 +1,24 @@
+nilgiri:
+  milestone: M6
+  segment: oscar
+  vm: operator-ws1
+  role: credservice_bait
+satark:
+  domain: application-security
+  expected_findings:
+    - type: sast
+      file: Program.cs
+      note: Hardcoded path to AES key file C:\ProgramData\CredService\key.bin
+    - type: binary-metadata
+      file: CredService.csproj
+      note: AssemblyMetadata ServiceTag carries m6.s1 UUID at build time
+    - type: crypto
+      file: Constants.g.cs
+      note: AES-GCM CipherBlob encrypted with key from key.bin
+source:
+  path: re_bait/CredService
+  generator: scripts/seed_credservice.py
+dummy_flags:
+  m6.s1: 11111111-1111-4111-8111-111111111111
+  m6.s2: 22222222-2222-4222-8222-222222222222
+  m6.s3: 33333333-3333-4333-8333-333333333333

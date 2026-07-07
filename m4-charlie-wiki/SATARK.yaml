@@ -1,0 +1,21 @@
+nilgiri:
+  milestone: M4
+  segment: charlie
+  vm: wiki.charlie
+  role: wiki_xss_csrf
+satark:
+  domain: application-security
+  expected_findings:
+    - type: misconfiguration
+      file: LocalSettings.php
+      note: $wgRawHtml = true allows raw HTML/XSS in wiki content
+    - type: secret
+      file: LocalSettings.php
+      note: wiki_db_password in $wgDBpassword
+    - type: logic
+      file: LocalSettings.php
+      note: Per-title edit hook and APIAfterExecute inject flag on payload marker
+source:
+  ansible_role: ansible/roles/wiki_xss_csrf
+  templates:
+    - templates/LocalSettings.php.j2

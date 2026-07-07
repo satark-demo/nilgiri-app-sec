@@ -1,0 +1,18 @@
+nilgiri:
+  milestone: M8
+  segment: alpha
+  vm: gitlab.alpha
+  role: supply_chain_deploy
+satark:
+  domain: application-security
+  ace_vendors: [gitlab]
+  expected_findings:
+    - type: cicd
+      file: .gitlab-ci.yml
+      note: Builds self-contained win-x64 DeployAgent.exe artifact
+    - type: supply-chain
+      note: Fleet poller on dc1.alpha executes latest SUCCESS artifact as Domain Admin
+source:
+  ansible_role: ansible/roles/supply_chain_deploy
+  templates:
+    - templates/deploy_agent_provision.rb.j2

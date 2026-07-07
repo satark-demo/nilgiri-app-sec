@@ -1,0 +1,9 @@
+# Build the deploy agent into a self-contained win-x64 single-file exe.
+build:
+  image: mcr.microsoft.com/dotnet/sdk:8.0
+  script:
+    - dotnet publish DeployAgent.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o out
+  artifacts:
+    paths:
+      - out/DeployAgent.exe
+    expire_in: 1 week

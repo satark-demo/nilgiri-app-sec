@@ -1,0 +1,21 @@
+nilgiri:
+  milestone: M7
+  segment: alpha
+  vm: gitlab.alpha
+  role: gitlab_cicd
+satark:
+  domain: application-security
+  ace_vendors: [gitlab]
+  expected_findings:
+    - type: cicd
+      file: .gitlab-ci.yml
+      note: References masked CI variable DEPLOY_SECRET
+    - type: secret
+      note: DEPLOY_SECRET value cccccccc-cccc-4ccc-8ccc-cccccccccccc (set in GitLab UI)
+    - type: cicd
+      file: exfil-example.gitlab-ci.yml
+      note: Base64-wrapped echo pattern defeats GitLab masked variables (attack lab only)
+source:
+  ansible_role: ansible/roles/gitlab_cicd
+  templates:
+    - templates/gitlab_provision.rb.j2

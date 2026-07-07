@@ -1,0 +1,25 @@
+nilgiri:
+  milestone: M5
+  segment: oscar
+  vm: web.oscar
+  role: sqli_webapp
+satark:
+  domain: application-security
+  expected_findings:
+    - type: sast
+      rule_family: sql-injection
+      file: search.aspx
+      cwe: CWE-89
+      note: Unparameterised LIKE clause built from Request.QueryString["q"]
+    - type: secret
+      file: Web.config
+      note: SQL login password S3arch-Db-2026 in connectionStrings
+    - type: misconfiguration
+      file: Web.config
+      note: customErrors mode=Off exposes SqlException detail to clients
+source:
+  ansible_role: ansible/roles/sqli_webapp
+  templates:
+    - templates/search.aspx.j2
+    - templates/Web.config.j2
+    - files/Default.aspx
